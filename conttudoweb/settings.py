@@ -309,8 +309,11 @@ JAZZMIN_SETTINGS = {
     # title of the window
     'site_title': ADMIN_SITE_TITLE,
 
-    # Title on the brand, and the login screen (19 chars max)
+    # Title on the login screen (19 chars max)
     'site_header': ADMIN_SITE_TITLE,
+
+    # Title on the brand (19 chars max); without this Jazzmin falls back to the full admin header.
+    'site_brand': ADMIN_SITE_TITLE,
 
     # square logo to use for your site, must be present in static files, used for favicon and brand on top left
     'site_logo': 'assets/img/icon.png',

@@ -56,3 +56,12 @@ class TenantApiRoutingTest(FastTenantTestCase):
 
         self.assertEqual(200, response.status_code)
         self.assertIn('people', response.json())
+
+    def test_admin_sidebar_brand_stays_compact(self):
+        admin_user = MyUser.objects.create_superuser(email='admin-user@example.com', password='demodemo')
+        self.client.force_login(admin_user)
+
+        response = self.client.get('/', **self.headers)
+
+        self.assertContains(response, '<span class="brand-text fw-light">ConTTudOweb</span>')
+        self.assertNotContains(response, '<span class="brand-text fw-light">ConTTudOweb Soluções em tecnologia</span>')
