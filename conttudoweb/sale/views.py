@@ -1,8 +1,9 @@
-import datetime
 import itertools
 import operator
 
 from django.db.models import Window, Sum, F, Q
+from drf_spectacular.utils import OpenApiParameter, OpenApiTypes, extend_schema, inline_serializer
+from rest_framework import serializers as drf_serializers
 from rest_framework import viewsets, status
 from rest_framework.response import Response
 
@@ -32,6 +33,41 @@ class SalesByProductViewSet(viewsets.ViewSet):
 
     queryset = models.SaleOrder.objects.none()
 
+    @extend_schema(
+        parameters=[
+            OpenApiParameter('start_date_order', OpenApiTypes.DATE, OpenApiParameter.QUERY),
+            OpenApiParameter('end_date_order', OpenApiTypes.DATE, OpenApiParameter.QUERY),
+        ],
+        responses=inline_serializer(
+            name='SalesByProductResponse',
+            fields={
+                'start_date_order': drf_serializers.DateField(allow_null=True),
+                'end_date_order': drf_serializers.DateField(allow_null=True),
+                'results': inline_serializer(
+                    name='SalesByProductResult',
+                    fields={
+                        'product__description': drf_serializers.CharField(),
+                        'quantity__sum': drf_serializers.DecimalField(max_digits=15, decimal_places=2),
+                        'net_total__sum': drf_serializers.DecimalField(max_digits=15, decimal_places=2, allow_null=True),
+                        'details': inline_serializer(
+                            name='SalesByProductDetail',
+                            fields={
+                                'product__description': drf_serializers.CharField(),
+                                'quantity__sum': drf_serializers.DecimalField(max_digits=15, decimal_places=2),
+                                'net_total__sum': drf_serializers.DecimalField(max_digits=15, decimal_places=2, allow_null=True),
+                                'sale_order__date_order': drf_serializers.DateField(),
+                                'quantity': drf_serializers.DecimalField(max_digits=15, decimal_places=2),
+                                'net_total': drf_serializers.DecimalField(max_digits=15, decimal_places=2, allow_null=True),
+                                'packing__quantity': drf_serializers.DecimalField(max_digits=15, decimal_places=2, allow_null=True),
+                            },
+                            many=True,
+                        ),
+                    },
+                    many=True,
+                ),
+            },
+        ),
+    )
     def list(self, request):
         start_date_order = request.query_params.get('start_date_order', None)
         end_date_order = request.query_params.get('end_date_order', None)

@@ -31,7 +31,7 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='account',
             name='due_date',
-            field=models.DateField(null=True, verbose_name='data de vencimento'),
+            field=models.DateField(null=True, verbose_name='vencimento'),
         ),
         migrations.AlterField(
             model_name='account',

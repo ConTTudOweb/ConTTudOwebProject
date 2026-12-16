@@ -1,0 +1,8 @@
+[tool.ruff]
+target-version = "py313"
+line-length = 120
+
+[tool.ruff.lint]
+# Initial modernization gate: syntax errors and Pyflakes correctness issues.
+# Broader style rules can be enabled incrementally after the legacy codebase is stabilized.
+select = ["E9", "F"]

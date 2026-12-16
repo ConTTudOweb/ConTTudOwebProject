@@ -6,13 +6,11 @@ from .models import Client, Domain
 public_admin_site = admin.AdminSite(name="public-admin")
 
 
+@admin.register(Client, site=public_admin_site)
 class ClientAdmin(TenantAdminMixin, admin.ModelAdmin):
     list_display = ['name']
 
 
+@admin.register(Domain, site=public_admin_site)
 class DomainAdmin(admin.ModelAdmin):
     list_display = ('domain', 'tenant', 'is_primary')
-
-
-public_admin_site.register(Client, ClientAdmin)
-public_admin_site.register(Domain, DomainAdmin)

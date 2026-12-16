@@ -2,7 +2,6 @@
 
 import datetime
 from django.db import migrations, models
-from django.utils.timezone import utc
 
 
 class Migration(migrations.Migration):
@@ -15,6 +14,6 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='saleorder',
             name='date_order',
-            field=models.DateTimeField(default=datetime.datetime(2020, 8, 8, 14, 39, 2, 302942, tzinfo=utc), verbose_name='data de emissão'),
+            field=models.DateTimeField(default=datetime.datetime(2020, 8, 8, 14, 39, 2, 302942, tzinfo=datetime.timezone.utc), verbose_name='data de emissão'),
         ),
     ]

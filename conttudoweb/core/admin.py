@@ -1,5 +1,5 @@
 from django.contrib import admin
-from django.utils.encoding import force_text
+from django.utils.encoding import force_str
 
 from conttudoweb.core.forms import PeopleForm
 from .models import People, City, FederativeUnit
@@ -28,8 +28,8 @@ class DefaultListFilter(admin.SimpleListFilter):
         }
         for lookup, title in self.lookup_choices:
             yield {
-                'selected': self.value() == force_text(lookup) or (
-                        self.value() is None and force_text(self.default_value()) == force_text(lookup)
+                'selected': self.value() == force_str(lookup) or (
+                        self.value() is None and force_str(self.default_value()) == force_str(lookup)
                 ),
                 'query_string': cl.get_query_string({
                     self.parameter_name: lookup,
@@ -83,8 +83,8 @@ class PeopleModelAdmin(admin.ModelAdmin):
     def get_search_results(self, request, queryset, search_term):
         queryset, use_distinct = super().get_search_results(request, queryset, search_term)
         if 'autocomplete' in request.path:
-            if 'accountpayable' in request.META.get('HTTP_REFERER', ''):
+            if 'accountpayable' in request.headers.get('referer', ''):
                 queryset = queryset.filter(supplier=True)
-            elif 'accountreceivable' in request.META.get('HTTP_REFERER', ''):
+            elif 'accountreceivable' in request.headers.get('referer', ''):
                 queryset = queryset.filter(customer=True)
         return queryset, use_distinct

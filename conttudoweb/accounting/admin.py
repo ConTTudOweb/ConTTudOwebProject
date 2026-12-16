@@ -168,6 +168,10 @@ class FinancialMovementModelAdmin(admin.ModelAdmin):
     form = FinancialMovementModelForm
     change_list_template = 'change_list_financial_movement.html'
 
+    @admin.display(
+        description=Account.amount_label,
+        ordering='amount_with_sign',
+    )
     def amount_with_sign(self, obj):
         _css_class = 'positive-value'
         if obj.amount_with_sign < 0:
@@ -176,9 +180,6 @@ class FinancialMovementModelAdmin(admin.ModelAdmin):
             '<span class="{}">{}</span>', _css_class, obj.amount_with_sign
         )
 
-    amount_with_sign.admin_order_field = 'amount_with_sign'
-    amount_with_sign.short_description = Account.amount_label
-    amount_with_sign.allow_tags = True
 
     def has_add_permission(self, request):
         if resolve(request.path_info).url_name == 'accounting_financialmovement_changelist':

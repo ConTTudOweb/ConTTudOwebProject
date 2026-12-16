@@ -1,4 +1,6 @@
 from django.db.models import Q
+from drf_spectacular.utils import OpenApiParameter, OpenApiTypes, extend_schema, inline_serializer
+from rest_framework import serializers as drf_serializers
 from rest_framework import viewsets, status
 from rest_framework.response import Response
 
@@ -66,6 +68,28 @@ class AccountsPayableByDueDateViewSet(viewsets.ViewSet):
 
     queryset = models.AccountPayable.objects.none()
 
+    @extend_schema(
+        parameters=[
+            OpenApiParameter('start_date', OpenApiTypes.DATE, OpenApiParameter.QUERY),
+            OpenApiParameter('end_date', OpenApiTypes.DATE, OpenApiParameter.QUERY),
+        ],
+        responses=inline_serializer(
+            name='AccountsPayableByDueDateResponse',
+            fields={
+                'start_date': drf_serializers.DateField(allow_null=True),
+                'end_date': drf_serializers.DateField(allow_null=True),
+                'results': inline_serializer(
+                    name='AccountPayableByDueDateResult',
+                    fields={
+                        'due_date': drf_serializers.DateField(allow_null=True),
+                        'description': drf_serializers.CharField(),
+                        'amount': drf_serializers.DecimalField(max_digits=15, decimal_places=2),
+                    },
+                    many=True,
+                ),
+            },
+        ),
+    )
     def list(self, request):
         start_date = request.query_params.get('start_date', None)
         end_date = request.query_params.get('end_date', None)
