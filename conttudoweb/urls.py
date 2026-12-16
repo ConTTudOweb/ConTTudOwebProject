@@ -18,9 +18,9 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.contrib.staticfiles.storage import staticfiles_storage
 from django.urls import path, include
-from django.views.generic import RedirectView, TemplateView
+from django.views.generic import RedirectView
 from rest_framework import routers
-from rest_framework.schemas import get_schema_view
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
 from .accounting import views as accounting_views
 from .accounting.views import AccountsPayableByDueDateViewSet
@@ -33,6 +33,9 @@ admin.site.site_title = settings.ADMIN_SITE_TITLE
 admin.site.site_header = settings.ADMIN_SITE_HEADER
 admin.site.index_title = settings.ADMIN_INDEX_TITLE
 admin.site.empty_value_display = '---'
+# The admin is mounted at the root for tenant backoffice URLs. Django 4+ adds a
+# catch-all admin route that would otherwise swallow the API routes below.
+admin.site.final_catch_all_view = False
 
 
 class API(routers.APIRootView):
@@ -77,18 +80,11 @@ urlpatterns = [path('', admin.site.urls),
 
                path('api/', include(router.urls)),
                path('api-auth/', include('rest_framework.urls')),
-               path('rest-auth/', include('rest_auth.urls')),
+               path('rest-auth/', include('dj_rest_auth.urls')),
 
-               path('openapi', get_schema_view(
-                   title="Documentação da API",
-                   description=settings.ADMIN_SITE_HEADER,
-                   version="1.0.0"
-               ), name='openapi-schema'),
+               path('openapi', SpectacularAPIView.as_view(), name='openapi-schema'),
 
-               path('api-doc/', TemplateView.as_view(
-                   template_name='swagger-ui.html',
-                   extra_context={'schema_url': 'openapi-schema'}
-               ), name='swagger-ui'),
+               path('api-doc/', SpectacularSwaggerView.as_view(url_name='openapi-schema'), name='swagger-ui'),
 
                path('favicon.ico', RedirectView.as_view(url=staticfiles_storage.url('assets/img/favicon.png')))
                ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

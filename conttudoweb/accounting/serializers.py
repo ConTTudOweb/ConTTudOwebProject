@@ -1,3 +1,4 @@
+from drf_spectacular.utils import extend_schema_serializer
 from drf_writable_nested import WritableNestedModelSerializer
 from rest_framework import serializers
 
@@ -14,6 +15,7 @@ class AccountPayableSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 
+@extend_schema_serializer(component_name='AccountingCategory')
 class CategorySerializer(serializers.ModelSerializer):
     str = serializers.CharField(source='__str__', read_only=True)
 
@@ -32,8 +34,8 @@ class BankSerializer(serializers.ModelSerializer):
 
 class DepositAccountSerializer(WritableNestedModelSerializer):
     type_display = serializers.ReadOnlyField(source='get_type_display')
-    agency_display = serializers.ReadOnlyField()
-    account_display = serializers.ReadOnlyField()
+    agency_display = serializers.CharField(read_only=True)
+    account_display = serializers.CharField(read_only=True)
     bank__str = serializers.CharField(source='bank', read_only=True)
 
     def validate(self, data):

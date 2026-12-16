@@ -32,6 +32,8 @@ class PurchaseOrderModelAdmin(admin.ModelAdmin):
     )
     readonly_fields = ('amount_total_admin',)
 
+    @admin.display(
+        description='Valor total'
+    )
     def amount_total_admin(self, obj):
         return utils.format_currency(obj.amount_total)
-    amount_total_admin.short_description = 'Valor total'

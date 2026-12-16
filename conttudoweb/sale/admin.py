@@ -60,6 +60,8 @@ class SaleOrderModelAdmin(admin.ModelAdmin):
         ('Geral', {'fields': (('customer', 'date_order'), ('validity_date', 'discount_percentage'), 'net_total_admin')}),
     )
 
+    @admin.display(
+        description='Valor líquido'
+    )
     def net_total_admin(self, obj):
         return utils.format_currency(obj.net_total)
-    net_total_admin.short_description = 'Valor líquido'

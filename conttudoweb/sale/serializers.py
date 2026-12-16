@@ -19,8 +19,8 @@ class SaleOrderSerializer(WritableNestedModelSerializer):
 
     saleorderitems_set = SaleOrderItemsSerializer(many=True)
 
-    gross_total = serializers.ReadOnlyField()
-    net_total = serializers.ReadOnlyField()
+    gross_total = serializers.DecimalField(max_digits=15, decimal_places=2, read_only=True)
+    net_total = serializers.DecimalField(max_digits=15, decimal_places=2, read_only=True)
 
     class Meta:
         model = models.SaleOrder

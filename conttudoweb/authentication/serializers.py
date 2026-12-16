@@ -1,4 +1,5 @@
-from rest_auth.models import TokenModel
+from dj_rest_auth.models import TokenModel
+from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 from .models import MyUser
@@ -7,8 +8,9 @@ from .models import MyUser
 class UserDetailsSerializer(serializers.ModelSerializer):
     user_permissions = serializers.SerializerMethodField('get_user_permissions')
 
+    @extend_schema_field(serializers.ListField(child=serializers.CharField()))
     def get_user_permissions(self, user: MyUser):
-        return user.get_all_permissions()
+        return sorted(user.get_all_permissions())
 
     class Meta:
         model = MyUser

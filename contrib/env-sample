@@ -1,7 +1,12 @@
 SECRET_KEY=THIS_IS_NOT_A_GOOD_SECRET
 DEBUG=False
 DEVELOPER=False
-ALLOWED_HOSTS=127.0.0.1, .localhost, .herokuapp.com
+ALLOWED_HOSTS=127.0.0.1, .localhost, .conttudoweb.local, .herokuapp.com
+DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/db_conttudoweb
+CORS_ALLOW_ALL_ORIGINS=False
+CORS_ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
+CSRF_TRUSTED_ORIGINS=
+USE_HTTPS=False
 DEFAULT_FROM_EMAIL=
 
 EMAIL_BACKEND=django.core.mail.backends.console.EmailBackend

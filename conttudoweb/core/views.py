@@ -1,4 +1,3 @@
-from collections import OrderedDict
 
 from django.db.models import ProtectedError
 from django_filters import rest_framework as filters
