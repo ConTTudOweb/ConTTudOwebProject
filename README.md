@@ -22,6 +22,8 @@ pipenv run coverage run --source=conttudoweb manage.py test
 pipenv run coverage report
 ```
 
+O volume local é versionado como `postgres-data-17` porque upgrades de major version do PostgreSQL não abrem dados de uma versão anterior. Se precisar preservar dados locais em uma troca de major version, faça dump/restore antes de recriar o volume.
+
 Comandos úteis:
 
 ```console
