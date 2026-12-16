@@ -48,3 +48,16 @@ from conttudoweb.tenants.models import Client, Domain
 tenant = Client.objects.create(name="sandrofolk", schema_name="sandrofolk", domain_url="sandrofolk.conttudoweb.local")
 Domain.objects.create(domain=tenant.domain_url, tenant=tenant)
 ```
+
+## Produção
+
+O Heroku usa `.python-version` e o `Procfile` do repositório. Antes do deploy, configure no mínimo:
+
+- `SECRET_KEY` com um valor longo e aleatório;
+- `ALLOWED_HOSTS` com os domínios reais da aplicação;
+- `DATABASE_URL` com o banco de produção;
+- `USE_HTTPS=True` quando HTTPS estiver ativo no balanceador/proxy;
+- `CORS_ALLOW_ALL_ORIGINS=False` e `CORS_ALLOWED_ORIGINS` somente com as origens do frontend;
+- `CSRF_TRUSTED_ORIGINS` com os domínios HTTPS confiáveis, quando necessário.
+
+Depois de validar HTTPS em produção, considere `SECURE_HSTS_SECONDS=31536000` e `SECURE_HSTS_INCLUDE_SUBDOMAINS=True`. Ative `SECURE_HSTS_PRELOAD=True` somente se o domínio for submetido ao preload list dos navegadores.

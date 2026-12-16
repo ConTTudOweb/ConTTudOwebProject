@@ -140,7 +140,7 @@ MIDDLEWARE = [
 if DEBUG or DEVELOPER:
     MIDDLEWARE.append('debug_toolbar.middleware.DebugToolbarMiddleware')
 
-X_FRAME_OPTIONS = 'SAMEORIGIN'
+X_FRAME_OPTIONS = config('X_FRAME_OPTIONS', default='DENY')
 
 ROOT_URLCONF = 'conttudoweb.urls'
 PUBLIC_SCHEMA_URLCONF = 'conttudoweb.urls_public'
@@ -296,6 +296,9 @@ USE_HTTPS = config('USE_HTTPS', default=False, cast=bool)
 SECURE_SSL_REDIRECT = USE_HTTPS
 SESSION_COOKIE_SECURE = USE_HTTPS
 CSRF_COOKIE_SECURE = USE_HTTPS
+SECURE_HSTS_SECONDS = config('SECURE_HSTS_SECONDS', default=0, cast=int)
+SECURE_HSTS_INCLUDE_SUBDOMAINS = config('SECURE_HSTS_INCLUDE_SUBDOMAINS', default=False, cast=bool)
+SECURE_HSTS_PRELOAD = config('SECURE_HSTS_PRELOAD', default=False, cast=bool)
 if USE_HTTPS:
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 

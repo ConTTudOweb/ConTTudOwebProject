@@ -1,0 +1,30 @@
+# https://docs.devin.ai/onboard-devin/environment-yaml
+# Comandos executados na raiz do repositório.
+initialize: |
+  curl -LsSf https://astral.sh/uv/install.sh | sh
+  echo "PATH=$HOME/.local/bin:$PATH" >> $ENVRC
+  uv python install 3.13
+  cp -n contrib/env-sample .env
+maintenance: |
+  PYTHON_313=$(uv python find 3.13)
+  uvx --python "$PYTHON_313" pipenv --python "$PYTHON_313"
+  uvx --python "$PYTHON_313" pipenv sync --dev
+knowledge:
+  - name: database
+    contents: |
+      docker compose up -d postgres
+      uvx --python 3.13 pipenv run python manage.py migrate_schemas --shared
+  - name: test
+    contents: |
+      uvx --python 3.13 pipenv run coverage run --source=conttudoweb manage.py test
+      uvx --python 3.13 pipenv run coverage report --fail-under=80
+  - name: lint
+    contents: |
+      uvx --python 3.13 pipenv run ruff check conttudoweb manage.py
+  - name: audit
+    contents: |
+      uvx --python 3.13 pipenv requirements --dev > /tmp/requirements-dev.txt
+      uvx --python 3.13 pipenv run pip-audit --no-deps --disable-pip -r /tmp/requirements-dev.txt
+  - name: run
+    contents: |
+      uvx --python 3.13 pipenv run python manage.py runserver 127.0.0.1:8000
