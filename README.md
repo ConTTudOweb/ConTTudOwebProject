@@ -8,7 +8,7 @@ Requisitos:
 
 - Python 3.13
 - pipenv
-- Docker (para o PostgreSQL local)
+- Docker (para o PostgreSQL 17 local, alinhado ao Heroku)
 
 ```console
 git clone https://github.com/ConTTudOweb/ConTTudOwebProject.git
