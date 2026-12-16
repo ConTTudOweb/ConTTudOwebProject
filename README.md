@@ -56,6 +56,7 @@ Domain.objects.create(domain=tenant.domain_url, tenant=tenant)
 O Heroku usa `.python-version` e o `Procfile` do repositório. Antes do deploy, configure no mínimo:
 
 - `SECRET_KEY` com um valor longo e aleatório;
+- `DEBUG=False` e `DEVELOPER=False`;
 - `ALLOWED_HOSTS` com os domínios reais da aplicação;
 - `DATABASE_URL` com o banco de produção;
 - `USE_HTTPS=True` quando HTTPS estiver ativo no balanceador/proxy;

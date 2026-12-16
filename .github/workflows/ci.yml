@@ -53,6 +53,8 @@ jobs:
         run: $(pipenv --venv)/bin/python manage.py check --deploy
         env:
           SECRET_KEY: ci-deploy-check-secret-key-with-enough-characters-123456789
+          DEBUG: "False"
+          DEVELOPER: "False"
           ALLOWED_HOSTS: .example.com
           USE_HTTPS: "True"
           SECURE_HSTS_SECONDS: "31536000"
