@@ -81,7 +81,7 @@ class AccountsPayableByDueDateViewSet(viewsets.ViewSet):
                 'results': inline_serializer(
                     name='AccountPayableByDueDateResult',
                     fields={
-                        'due_date': drf_serializers.DateField(),
+                        'due_date': drf_serializers.DateField(allow_null=True),
                         'description': drf_serializers.CharField(),
                         'amount': drf_serializers.DecimalField(max_digits=15, decimal_places=2),
                     },

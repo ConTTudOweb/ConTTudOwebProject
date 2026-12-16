@@ -108,10 +108,10 @@ class PackagingSerializer(serializers.ModelSerializer):
 
 
 class ProductSerializer(WritableNestedModelSerializer):
-    category__str = serializers.CharField(source='category', read_only=True)
-    unit_of_measure__str = serializers.CharField(source='unit_of_measure', read_only=True)
-    product_size_register__str = serializers.CharField(source='product_size_register', read_only=True)
-    cost_price_of_last_purchase = serializers.CharField(read_only=True)
+    category__str = serializers.CharField(source='category', read_only=True, allow_null=True)
+    unit_of_measure__str = serializers.CharField(source='unit_of_measure', read_only=True, allow_null=True)
+    product_size_register__str = serializers.CharField(source='product_size_register', read_only=True, allow_null=True)
+    cost_price_of_last_purchase = serializers.CharField(read_only=True, allow_null=True)
 
     productbysupplier_set = ProductBySupplierSerializer(many=True)
     packaging_set = PackagingSerializer(many=True)

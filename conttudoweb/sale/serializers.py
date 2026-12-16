@@ -6,8 +6,8 @@ from . import models
 
 class SaleOrderItemsSerializer(serializers.ModelSerializer):
     product__str = serializers.CharField(source='product', read_only=True)
-    packaging_type = serializers.ReadOnlyField(source='packing.packaging_type.id')
-    packaging__quantity = serializers.ReadOnlyField(source='packing.quantity')
+    packaging_type = serializers.ReadOnlyField(source='packing.packaging_type.id', allow_null=True)
+    packaging__quantity = serializers.ReadOnlyField(source='packing.quantity', allow_null=True)
 
     class Meta:
         model = models.SaleOrderItems
@@ -15,7 +15,7 @@ class SaleOrderItemsSerializer(serializers.ModelSerializer):
 
 
 class SaleOrderSerializer(WritableNestedModelSerializer):
-    customer__str = serializers.CharField(source='customer', read_only=True)
+    customer__str = serializers.CharField(source='customer', read_only=True, allow_null=True)
 
     saleorderitems_set = SaleOrderItemsSerializer(many=True)
 

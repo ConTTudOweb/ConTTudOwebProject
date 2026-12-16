@@ -48,17 +48,17 @@ class SalesByProductViewSet(viewsets.ViewSet):
                     fields={
                         'product__description': drf_serializers.CharField(),
                         'quantity__sum': drf_serializers.DecimalField(max_digits=15, decimal_places=2),
-                        'net_total__sum': drf_serializers.DecimalField(max_digits=15, decimal_places=2),
+                        'net_total__sum': drf_serializers.DecimalField(max_digits=15, decimal_places=2, allow_null=True),
                         'details': inline_serializer(
                             name='SalesByProductDetail',
                             fields={
                                 'product__description': drf_serializers.CharField(),
                                 'quantity__sum': drf_serializers.DecimalField(max_digits=15, decimal_places=2),
-                                'net_total__sum': drf_serializers.DecimalField(max_digits=15, decimal_places=2),
+                                'net_total__sum': drf_serializers.DecimalField(max_digits=15, decimal_places=2, allow_null=True),
                                 'sale_order__date_order': drf_serializers.DateField(),
                                 'quantity': drf_serializers.DecimalField(max_digits=15, decimal_places=2),
-                                'net_total': drf_serializers.DecimalField(max_digits=15, decimal_places=2),
-                                'packing__quantity': drf_serializers.DecimalField(max_digits=15, decimal_places=2),
+                                'net_total': drf_serializers.DecimalField(max_digits=15, decimal_places=2, allow_null=True),
+                                'packing__quantity': drf_serializers.DecimalField(max_digits=15, decimal_places=2, allow_null=True),
                             },
                             many=True,
                         ),

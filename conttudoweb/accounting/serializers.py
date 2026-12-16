@@ -6,9 +6,9 @@ from . import models
 
 
 class AccountPayableSerializer(serializers.ModelSerializer):
-    category__str = serializers.CharField(source='category', read_only=True)
-    person__str = serializers.CharField(source='person', read_only=True)
-    expected_deposit_account__str = serializers.CharField(source='expected_deposit_account', read_only=True)
+    category__str = serializers.CharField(source='category', read_only=True, allow_null=True)
+    person__str = serializers.CharField(source='person', read_only=True, allow_null=True)
+    expected_deposit_account__str = serializers.CharField(source='expected_deposit_account', read_only=True, allow_null=True)
 
     class Meta:
         model = models.AccountPayable
@@ -34,9 +34,9 @@ class BankSerializer(serializers.ModelSerializer):
 
 class DepositAccountSerializer(WritableNestedModelSerializer):
     type_display = serializers.ReadOnlyField(source='get_type_display')
-    agency_display = serializers.CharField(read_only=True)
-    account_display = serializers.CharField(read_only=True)
-    bank__str = serializers.CharField(source='bank', read_only=True)
+    agency_display = serializers.CharField(read_only=True, allow_null=True)
+    account_display = serializers.CharField(read_only=True, allow_null=True)
+    bank__str = serializers.CharField(source='bank', read_only=True, allow_null=True)
 
     def validate(self, data):
         """

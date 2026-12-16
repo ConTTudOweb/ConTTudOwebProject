@@ -1,5 +1,6 @@
 import json
 
+import yaml
 from django_tenants.test.cases import FastTenantTestCase
 
 from conttudoweb.authentication.models import MyUser
@@ -21,6 +22,22 @@ class TenantApiRoutingTest(FastTenantTestCase):
 
         self.assertEqual(200, response.status_code)
         self.assertIn(b'openapi:', response.content)
+
+    def test_openapi_schema_allows_nullable_legacy_fields(self):
+        response = self.client.get('/openapi', **self.headers)
+
+        schemas = yaml.safe_load(response.content)['components']['schemas']
+        sale_detail = schemas['SalesByProductDetail']['properties']
+        payable_result = schemas['AccountPayableByDueDateResult']['properties']
+        deposit_account = schemas['DepositAccount']['properties']
+
+        self.assertTrue(sale_detail['packing__quantity']['nullable'])
+        self.assertTrue(sale_detail['net_total']['nullable'])
+        self.assertTrue(sale_detail['net_total__sum']['nullable'])
+        self.assertTrue(payable_result['due_date']['nullable'])
+        self.assertTrue(deposit_account['agency_display']['nullable'])
+        self.assertTrue(deposit_account['account_display']['nullable'])
+        self.assertTrue(deposit_account['bank__str']['nullable'])
 
     def test_unknown_tenant_header_returns_not_found(self):
         response = self.client.get('/api/', HTTP_TENANT='missing_tenant')
